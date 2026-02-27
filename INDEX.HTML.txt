@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bus Booking with Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {font-family: Arial; margin:0; background:#f4f4f4; text-align:center;}
+header {background:#007bff; color:white; padding:15px;}
+.container {
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    width:90%;
+    max-width:400px;
+    border-radius:10px;
+}
+input, select {
+    width:90%;
+    padding:10px;
+    margin:10px;
+}
+button {
+    padding:10px 20px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+button:hover {background:darkgreen;}
+.hidden {display:none;}
+
+.seats {
+    display:grid;
+    grid-template-columns:repeat(4,60px);
+    gap:10px;
+    justify-content:center;
+}
+.seat {
+    width:60px;
+    height:60px;
+    background:lightgray;
+    line-height:60px;
+    cursor:pointer;
+}
+.selected {background:green; color:white;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚌 Bus Booking</h1>
+</header>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+<h2>Login</h2>
+<input type="text" id="username" placeholder="Enter Name">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- SEARCH -->
+<div class="container hidden" id="searchBox">
+<h2>Search Bus</h2>
+<input type="text" id="from" placeholder="From City">
+<input type="text" id="to" placeholder="To City">
+<button onclick="searchBus()">Search</button>
+</div>
+
+<!-- BUS -->
+<div class="container hidden" id="busList">
+<h2>Select Bus</h2>
+<select id="busSelect">
+<option value="500">Express ₹500</option>
+<option value="700">AC Sleeper ₹700</option>
+<option value="900">Luxury Volvo ₹900</option>
+</select>
+<button onclick="showSeats()">Select Seat</button>
+</div>
+
+<!-- SEAT -->
+<div class="container hidden" id="seatSection">
+<h2>Select Seat</h2>
+<div class="seats" id="seats"></div>
+<button onclick="passenger()">Next</button>
+</div>
+
+<!-- PASSENGER -->
+<div class="container hidden" id="passengerBox">
+<h2>Passenger</h2>
+<input type="text" id="pname" placeholder="Passenger Name">
+<button onclick="payment()">Proceed to Pay</button>
+</div>
+
+<!-- PAYMENT -->
+<div class="container hidden" id="paymentBox">
+<h2>Payment</h2>
+<select id="payMethod">
+<option>UPI</option>
+<option>Card</option>
+<option>Cash</option>
+</select>
+<button onclick="payNow()">Pay Now</button>
+</div>
+
+<!-- SUMMARY -->
+<div class="container hidden" id="summary">
+<h2>Booking Confirmed 🎉</h2>
+<p id="summaryText"></p>
+</div>
+
+<script>
+let user="", seat=null, price=0;
+
+function login(){
+user=document.getElementById("username").value;
+if(user==""){alert("Enter name"); return;}
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("searchBox").classList.remove("hidden");
+}
+
+function searchBus(){
+document.getElementById("busList").classList.remove("hidden");
+}
+
+function showSeats(){
+price=document.getElementById("busSelect").value;
+document.getElementById("seatSection").classList.remove("hidden");
+
+let seats=document.getElementById("seats");
+seats.innerHTML="";
+
+for(let i=1;i<=16;i++){
+let s=document.createElement("div");
+s.className="seat";
+s.innerText=i;
+s.onclick=function(){
+document.querySelectorAll(".seat").forEach(x=>x.classList.remove("selected"));
+s.classList.add("selected");
+seat=i;
+}
+seats.appendChild(s);
+}
+}
+
+function passenger(){
+if(!seat){alert("Select seat"); return;}
+document.getElementById("passengerBox").classList.remove("hidden");
+}
+
+function payment(){
+let p=document.getElementById("pname").value;
+if(p==""){alert("Enter passenger"); return;}
+document.getElementById("paymentBox").classList.remove("hidden");
+}
+
+function payNow(){
+let method=document.getElementById("payMethod").value;
+document.getElementById("summary").classList.remove("hidden");
+
+document.getElementById("summaryText").innerHTML=
+"User: "+user+"<br>"+
+"Seat: "+seat+"<br>"+
+"Price: ₹"+price+"<br>"+
+"Paid via: "+method;
+}
+</script>
+
+</body>
+</html>
